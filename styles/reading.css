@@ -1,0 +1,442 @@
+/* 阅读页面专用样式 */
+#reading {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 0;
+}
+
+.reading-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+}
+
+.reading-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.reading-header p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* 书籍卡片链接样式 */
+.book-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+/* 推荐书籍区域样式 */
+#recommended-books {
+    background: rgba(102, 126, 234, 0.15); /* 淡紫色半透明背景 */
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* 添加模糊效果增强现代感 */
+}
+
+#recommended-books .section-title {
+    font-size: 1.8rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 推荐书籍榜单样式 - 一行一本书 */
+#recommended-books .books-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* 移除间隙，使用分界线代替 */
+    padding: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 榜单书籍条目样式 */
+#recommended-books .book-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    transition: all 0.3s ease;
+    color: #333;
+    display: flex;
+    flex-direction: row;
+    height: auto;
+    cursor: pointer;
+    margin: 0;
+    padding: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.833); /* 添加分界线 */
+}
+
+/* 最后一本书不显示分界线 */
+#recommended-books .book-card:last-child {
+    border-bottom: none;
+}
+
+#recommended-books .book-card:hover {
+    transform: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 榜单书籍封面样式 */
+#recommended-books .book-cover {
+    height: 150px;
+    width: 120px;
+    min-width: 120px;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+#recommended-books .book-card:hover .book-cover {
+    height: 150px;
+}
+
+/* 榜单书籍信息样式 */
+#recommended-books .book-info {
+    padding: 0 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+#recommended-books .book-card:hover .book-info {
+    padding: 0 20px;
+}
+
+#recommended-books .book-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #4e54c8;
+}
+
+#recommended-books .book-description {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    /* 默认显示描述信息 */
+    max-height: 200px;
+    opacity: 1;
+    overflow: hidden;
+}
+
+#recommended-books .book-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: auto;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+#recommended-books .book-card:hover .book-meta {
+    opacity: 1;
+}
+
+/* 优秀作者区域样式 */
+#featured-authors {
+    background: rgba(118, 75, 162, 0.15); /* 淡紫红色半透明背景 */
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* 添加模糊效果增强现代感 */
+}
+
+#featured-authors .section-title {
+    font-size: 1.8rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 优秀作者容器样式 */
+#featured-authors .authors-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 优秀作者信息样式 */
+#featured-authors .author-info {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+#featured-authors .author-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+#featured-authors .author-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #4e54c8;
+}
+
+#featured-authors .author-description {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+#featured-authors .author-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: auto;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+#featured-authors .author-info:hover .author-meta {
+    opacity: 1;
+}
+
+.author-date {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.author-tag {
+    background: #667eea;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* 其他书籍区域样式 */
+#other-books {
+    background: rgba(78, 84, 200, 0.15); /* 淡蓝紫色半透明背景 */
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* 添加模糊效果增强现代感 */
+}
+
+#other-books .section-title {
+    font-size: 1.8rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 其他书籍网格样式 - 每行三个固定大小 */
+#other-books .books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 固定大小的书籍卡片样式 */
+#other-books .book-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+    /* 固定卡片大小 */
+    min-width: 250px;
+    max-width: 300px;
+    min-height: 400px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+#other-books .book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+#other-books .book-cover {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.3s ease;
+}
+
+#other-books .book-card:hover .book-cover {
+    height: 200px; /* 保持高度不变 */
+}
+
+#other-books .book-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+#other-books .book-card:hover .book-info {
+    padding: 20px; /* 保持内边距不变 */
+}
+
+#other-books .book-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #4e54c8;
+}
+
+#other-books .book-description {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    /* 默认显示描述信息 */
+    max-height: 200px;
+    opacity: 1;
+    overflow: hidden;
+}
+
+#other-books .book-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: auto;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+#other-books .book-card:hover .book-meta {
+    opacity: 1;
+}
+
+.book-date {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.book-tag {
+    background: #667eea;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .reading-header {
+        padding: 40px 20px;
+    }
+    
+    .reading-header h2 {
+        font-size: 2rem;
+    }
+    
+    .books-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 10px;
+    }
+    
+    .book-card {
+        margin-bottom: 10px;
+    }
+    
+    .book-card:hover .book-cover {
+        height: 200px;
+    }
+    
+    .book-card:hover .book-info {
+        padding: 20px;
+    }
+    
+    .book-card:hover .book-description {
+        max-height: 0;
+        opacity: 0;
+    }
+    
+    /* 推荐书籍区域在移动端的响应式处理 */
+    #recommended-books .book-card {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    #recommended-books .book-cover {
+        width: 100%;
+        height: 200px;
+        min-width: auto;
+    }
+    
+    #recommended-books .book-info {
+        padding: 15px 0 0 0;
+    }
+    
+    /* 其他书籍区域在移动端的响应式处理 */
+    #other-books .books-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 10px;
+    }
+    
+    #other-books .book-card {
+        min-width: auto;
+        max-width: none;
+        min-height: auto;
+        width: 100%;
+    }
+}
+
+/* 加载动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.book-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.book-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
