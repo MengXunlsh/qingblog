@@ -1,0 +1,199 @@
+/* 生活页面专用样式 */
+#life {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    color: #fff;
+    padding: 0;
+}
+
+.life-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(0, 0, 0, 0.25);
+    margin-bottom: 40px;
+}
+
+.life-hero h2 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.life-hero p {
+    font-size: 1.15rem;
+    max-width: 680px;
+    margin: 0 auto;
+    opacity: 0.95;
+}
+
+/* 推荐动态（像动态流/说说） */
+#featured-moments {
+    background: rgba(255, 255, 255, 0.12);
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+#featured-moments .section-title {
+    font-size: 1.7rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.moments-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.moment-item {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-left: 4px solid #4e54c8;
+}
+
+.moment-item + .moment-item { margin-top: 14px; }
+
+.moment-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.moment-content { flex: 1; }
+.moment-text { line-height: 1.6; margin-bottom: 8px; }
+.moment-meta { color: #777; font-size: 0.9rem; }
+
+/* 文章卡片网格 */
+#life-articles {
+    background: rgba(255, 255, 255, 0.12);
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+#life-articles .section-title {
+    font-size: 1.7rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.post-card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.post-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+
+.post-cover { height: 180px; background-size: cover; background-position: center; }
+.post-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.post-title { font-size: 1.2rem; color: #4e54c8; }
+.post-excerpt { color: #444; line-height: 1.6; flex-grow: 1; }
+.post-meta { color: #777; font-size: 0.9rem; margin-top: auto; }
+
+/* 时间轴 */
+#life-timeline {
+    background: rgba(255, 255, 255, 0.12);
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+#life-timeline .section-title {
+    font-size: 1.7rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 20px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 12px 16px 12px 24px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border-radius: 10px;
+    margin: 10px 0 10px 20px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 18px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4e54c8;
+    box-shadow: 0 0 0 4px rgba(78, 84, 200, 0.25);
+}
+
+.timeline-title { font-weight: 700; color: #4e54c8; margin-bottom: 6px; }
+.timeline-desc { color: #444; line-height: 1.6; margin-bottom: 6px; }
+.timeline-meta { color: #777; font-size: 0.9rem; }
+
+/* 动画 */
+@keyframes fadeInUpLife {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.moment-item, .post-card, .timeline-item { animation: fadeInUpLife 0.5s ease forwards; }
+
+/* 响应式 */
+@media (max-width: 992px) {
+    .articles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .life-hero { padding: 40px 20px; }
+    .life-hero h2 { font-size: 2rem; }
+    .articles-grid { grid-template-columns: 1fr; gap: 16px; }
+}

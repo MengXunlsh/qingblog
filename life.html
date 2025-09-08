@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>生活 - 个人博客</title>
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/life.css">
 </head>
 <body>
     <header>
@@ -23,37 +24,100 @@
     </header>
 
     <main>
-        <section id="life" class="content-section">
-            <div class="container">
-                <h2>生活感悟</h2>
-                <p>在这里记录我的生活点滴和感悟。</p>
-                
-                <div class="life-posts">
-                    <div class="life-post">
-                        <h3>生活小记1</h3>
-                        <p class="post-excerpt">今天发生了一件有趣的事...</p>
-                        <p class="post-date">发布于 2023年10月3日</p>
-                    </div>
-                    
-                    <div class="life-post">
-                        <h3>生活小记2</h3>
-                        <p class="post-excerpt">周末的悠闲时光...</p>
-                        <p class="post-date">发布于 2023年9月30日</p>
-                    </div>
-                    
-                    <div class="life-post">
-                        <h3>生活小记3</h3>
-                        <p class="post-excerpt">旅行中的所见所闻...</p>
-                        <p class="post-date">发布于 2023年9月18日</p>
+        <section id="life" class="content-section active">
+            <div class="life-hero">
+                <h2>生活记录</h2>
+                <p>把日常的光与影、趣事与感悟，装进这本小小的生活册。</p>
+            </div>
+
+            <!-- 推荐动态（类似说说/朋友圈） -->
+            <section id="featured-moments">
+                <h3 class="section-title">最近动态</h3>
+                <div class="container">
+                    <div class="moments-list">
+                        <div class="moment-item">
+                            <div class="moment-avatar" style="background-image: url('https://picsum.photos/id/1005/100/100');"></div>
+                            <div class="moment-content">
+                                <div class="moment-text">在街角的小店尝到了久违的手冲咖啡，果酸清爽，心情也跟着明朗起来。</div>
+                                <div class="moment-meta">发布于 2025-09-08 · 城市：杭州</div>
+                            </div>
+                        </div>
+                        <div class="moment-item">
+                            <div class="moment-avatar" style="background-image: url('https://picsum.photos/id/1011/100/100');"></div>
+                            <div class="moment-content">
+                                <div class="moment-text">晚风穿过梧桐，带走了白天的燥热。跑步 5km 结束，一切都刚刚好。</div>
+                                <div class="moment-meta">发布于 2025-09-06 · 天气：多云</div>
+                            </div>
+                        </div>
+                        <div class="moment-item">
+                            <div class="moment-avatar" style="background-image: url('https://picsum.photos/id/1027/100/100');"></div>
+                            <div class="moment-content">
+                                <div class="moment-text">整理照片时翻出一张老家院子的黄昏，忽然很想念夏天的知了叫。</div>
+                                <div class="moment-meta">发布于 2025-08-30 · 心情：想家</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- 文章卡片网格 -->
+            <section id="life-articles">
+                <h3 class="section-title">生活文章</h3>
+                <div class="articles-grid">
+                    <a class="post-card" href="life-article-1.html" target="_blank">
+                        <div class="post-cover" style="background-image: url('https://picsum.photos/id/1035/600/400');"></div>
+                        <div class="post-body">
+                            <div class="post-title">关于慢生活的 7 个小习惯</div>
+                            <div class="post-excerpt">起床后先喝一杯温水、散步代替刷短视频、用纸笔列计划……</div>
+                            <div class="post-meta">发布于 2025-09-01</div>
+                        </div>
+                    </a>
+                    <a class="post-card" href="life-article-2.html" target="_blank">
+                        <div class="post-cover" style="background-image: url('https://picsum.photos/id/1043/600/400');"></div>
+                        <div class="post-body">
+                            <div class="post-title">厨房实验：一次成功的烤鸡</div>
+                            <div class="post-excerpt">腌制 12 小时、200℃ 烘烤 45 分钟，皮脆肉嫩，家人都说好吃。</div>
+                            <div class="post-meta">发布于 2025-08-22</div>
+                        </div>
+                    </a>
+                    <a class="post-card" href="life-article-3.html" target="_blank">
+                        <div class="post-cover" style="background-image: url('https://picsum.photos/id/1056/600/400');"></div>
+                        <div class="post-body">
+                            <div class="post-title">周末徒步：山谷里的风</div>
+                            <div class="post-excerpt">沿着溪流一路向上，阳光在树叶间跳跃，像极了小时候的夏天。</div>
+                            <div class="post-meta">发布于 2025-08-10</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 时间轴 -->
+            <section id="life-timeline">
+                <h3 class="section-title">时间轴</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">搬家完成</div>
+                        <div class="timeline-desc">把书和录音机安置好，新的房间也有了家的味道。</div>
+                        <div class="timeline-meta">2025-07-18</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">开始晨跑</div>
+                        <div class="timeline-desc">用 30 分钟的流汗开启一天，比咖啡更提神。</div>
+                        <div class="timeline-meta">2025-06-03</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">种下第一盆薄荷</div>
+                        <div class="timeline-desc">清新的香气在窗口蔓延，夏天有了绿意和气泡水。</div>
+                        <div class="timeline-meta">2025-04-28</div>
+                    </div>
+                </div>
+            </section>
         </section>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2023 我的个人博客. All rights reserved.</p>
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
         </div>
     </footer>
 
