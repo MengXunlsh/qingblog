@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>歌曲 - 个人博客</title>
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/music.css">
 </head>
 <body>
     <header>
@@ -23,40 +24,122 @@
     </header>
 
     <main>
-        <section id="music" class="content-section">
-            <div class="container">
+        <section id="music" class="content-section active">
+            <div class="music-hero">
                 <h2>我的音乐</h2>
-                <p>在这里分享我喜欢的音乐和歌手。</p>
-                
-                <div class="music-list">
-                    <div class="music-item">
-                        <h3>歌曲名称1</h3>
-                        <p class="music-artist">演唱者</p>
-                        <p class="music-description">这首歌给我的感受是...</p>
-                        <p class="music-date">分享于 2023年10月5日</p>
+                <p>用旋律记录心情。这里有我循环最多的歌与喜爱的歌手。</p>
+            </div>
+
+            <!-- 推荐歌曲榜单（含播放器） -->
+            <section id="recommended-tracks">
+                <h3 class="section-title">推荐歌曲</h3>
+                <div class="track-list">
+                    <div class="track-card">
+                        <div class="cover" style="background-image: url('https://picsum.photos/id/237/200/200');"></div>
+                        <div class="track-info">
+                            <div class="track-title">夜空中最亮的星</div>
+                            <div class="artist">逃跑计划</div>
+                            <div class="desc">简单却有力量的旋律，总能照亮疲惫的夜。</div>
+                            <div class="meta">分享于 2025-09-08</div>
+                        </div>
+                        <div class="player">
+                            <audio controls preload="none">
+                                <source src="https://file-examples.com/storage/fe9f2f08374e17b2e2c5d1f/2017/11/file_example_MP3_700KB.mp3" type="audio/mpeg">
+                                您的浏览器不支持音频播放。
+                            </audio>
+                        </div>
                     </div>
-                    
-                    <div class="music-item">
-                        <h3>歌曲名称2</h3>
-                        <p class="music-artist">演唱者</p>
-                        <p class="music-description">这首歌给我的感受是...</p>
-                        <p class="music-date">分享于 2023年9月28日</p>
+
+                    <div class="track-card">
+                        <div class="cover" style="background-image: url('https://picsum.photos/id/1027/200/200');"></div>
+                        <div class="track-info">
+                            <div class="track-title">平凡之路</div>
+                            <div class="artist">朴树</div>
+                            <div class="desc">在漫长路途中，我们终将与自己和解。</div>
+                            <div class="meta">分享于 2025-09-08</div>
+                        </div>
+                        <div class="player">
+                            <audio controls preload="none">
+                                <source src="https://file-examples.com/storage/fe9f2f08374e17b2e2c5d1f/2017/11/file_example_MP3_700KB.mp3" type="audio/mpeg">
+                                您的浏览器不支持音频播放。
+                            </audio>
+                        </div>
                     </div>
-                    
-                    <div class="music-item">
-                        <h3>歌曲名称3</h3>
-                        <p class="music-artist">演唱者</p>
-                        <p class="music-description">这首歌给我的感受是...</p>
-                        <p class="music-date">分享于 2023年9月10日</p>
+
+                    <div class="track-card">
+                        <div class="cover" style="background-image: url('https://picsum.photos/id/1005/200/200');"></div>
+                        <div class="track-info">
+                            <div class="track-title">那些你很冒险的梦</div>
+                            <div class="artist">林俊杰</div>
+                            <div class="desc">回忆是一座桥，却是通向孤独的牢。</div>
+                            <div class="meta">分享于 2025-09-08</div>
+                        </div>
+                        <div class="player">
+                            <audio controls preload="none">
+                                <source src="https://file-examples.com/storage/fe9f2f08374e17b2e2c5d1f/2017/11/file_example_MP3_700KB.mp3" type="audio/mpeg">
+                                您的浏览器不支持音频播放。
+                            </audio>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- 优秀歌手 -->
+            <section id="featured-artists">
+                <h3 class="section-title">优秀歌手</h3>
+                <div class="artists-container">
+                    <div class="artist-card">
+                        <div class="artist-name">陈奕迅</div>
+                        <div class="artist-desc">情绪拿捏大师，从细碎日常里唱出成年人的柔软与坚强。</div>
+                        <div class="artist-meta">代表作：K歌之王、十年、浮夸</div>
+                    </div>
+                    <div class="artist-card">
+                        <div class="artist-name">周杰伦</div>
+                        <div class="artist-desc">将流行、R&B与中国风巧妙融合，影响华语乐坛二十余年。</div>
+                        <div class="artist-meta">代表作：青花瓷、七里香、夜曲</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 其他歌曲网格 -->
+            <section id="other-tracks">
+                <h3 class="section-title">其他歌曲</h3>
+                <div class="tracks-grid">
+                    <div class="track-card">
+                        <div class="cover" style="background-image: url('https://picsum.photos/id/1011/400/300');"></div>
+                        <div class="track-info">
+                            <div class="track-title">起风了</div>
+                            <div class="artist">买辣椒也用券</div>
+                            <div class="desc">风吹起回忆，也吹散了遗憾。</div>
+                            <div class="meta">分享于 2025-09-08</div>
+                        </div>
+                    </div>
+                    <div class="track-card">
+                        <div class="cover" style="background-image: url('https://picsum.photos/id/1016/400/300');"></div>
+                        <div class="track-info">
+                            <div class="track-title">一路向北</div>
+                            <div class="artist">周杰伦</div>
+                            <div class="desc">背对着光走，也要记得抬头看星空。</div>
+                            <div class="meta">分享于 2025-09-08</div>
+                        </div>
+                    </div>
+                    <div class="track-card">
+                        <div class="cover" style="background-image: url('https://picsum.photos/id/1020/400/300');"></div>
+                        <div class="track-info">
+                            <div class="track-title">达尔文</div>
+                            <div class="artist">蔡健雅</div>
+                            <div class="desc">学会适应，才不至于在爱里迷失。</div>
+                            <div class="meta">分享于 2025-09-08</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </section>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2023 我的个人博客. All rights reserved.</p>
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
         </div>
     </footer>
 
