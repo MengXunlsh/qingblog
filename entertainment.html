@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>娱乐 - 个人博客</title>
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/entertainment.css">
 </head>
 <body>
     <header>
@@ -23,37 +24,115 @@
     </header>
 
     <main>
-        <section id="entertainment" class="content-section">
-            <div class="container">
-                <h2>娱乐分享</h2>
-                <p>在这里分享我感兴趣的娱乐内容，包括电影、游戏等。</p>
-                
-                <div class="entertainment-list">
-                    <div class="entertainment-item">
-                        <h3>电影推荐1</h3>
-                        <p class="entertainment-description">这部电影的剧情非常精彩...</p>
-                        <p class="entertainment-date">分享于 2023年10月2日</p>
+        <section id="entertainment" class="content-section active">
+            <div class="entertainment-hero">
+                <h2>娱乐天地</h2>
+                <p>动漫、电影、游戏，让生活更有趣的精彩内容都在这里。</p>
+            </div>
+
+            <!-- 动漫推荐 -->
+            <section class="entertainment-section">
+                <h3 class="section-title">推荐动漫</h3>
+                <div class="anime-grid">
+                    <div class="anime-card">
+                        <div class="anime-poster" style="background-image: url('https://picsum.photos/id/1001/300/200');"></div>
+                        <div class="anime-info">
+                            <div class="anime-title">进击的巨人</div>
+                            <div class="anime-genre">动作 / 剧情 / 奇幻</div>
+                            <div class="anime-desc">人类与巨人的生存之战，剧情紧凑，画面震撼，值得反复观看的经典之作。</div>
+                            <div class="anime-rating">评分：9.5/10</div>
+                        </div>
                     </div>
-                    
-                    <div class="entertainment-item">
-                        <h3>游戏体验2</h3>
-                        <p class="entertainment-description">这款新游戏的玩法很有趣...</p>
-                        <p class="entertainment-date">分享于 2023年9月25日</p>
+                    <div class="anime-card">
+                        <div class="anime-poster" style="background-image: url('https://picsum.photos/id/1002/300/200');"></div>
+                        <div class="anime-info">
+                            <div class="anime-title">鬼灭之刃</div>
+                            <div class="anime-genre">动作 / 冒险 / 超自然</div>
+                            <div class="anime-desc">炭治郎为了拯救变成鬼的妹妹而踏上斩鬼之路，画面精美，情感真挚。</div>
+                            <div class="anime-rating">评分：9.2/10</div>
+                        </div>
                     </div>
-                    
-                    <div class="entertainment-item">
-                        <h3>综艺推荐3</h3>
-                        <p class="entertainment-description">这档综艺节目的内容很有趣...</p>
-                        <p class="entertainment-date">分享于 2023年9月12日</p>
+                    <div class="anime-card">
+                        <div class="anime-poster" style="background-image: url('https://picsum.photos/id/1003/300/200');"></div>
+                        <div class="anime-info">
+                            <div class="anime-title">你的名字</div>
+                            <div class="anime-genre">爱情 / 奇幻 / 剧情</div>
+                            <div class="anime-desc">新海诚的经典之作，时空交错的爱情故事，每一帧都是壁纸级别的美。</div>
+                            <div class="anime-rating">评分：9.0/10</div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- 电影推荐 -->
+            <section class="entertainment-section">
+                <h3 class="section-title">推荐电影</h3>
+                <div class="movie-grid">
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://picsum.photos/id/1010/200/300');"></div>
+                        <div class="movie-info">
+                            <div class="movie-title">肖申克的救赎</div>
+                            <div class="movie-year">1994年</div>
+                            <div class="movie-desc">希望是美好的，也许是人间至善，而美好的事物永不消逝。经典中的经典。</div>
+                            <div class="movie-rating">评分：9.7/10</div>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://picsum.photos/id/1012/200/300');"></div>
+                        <div class="movie-info">
+                            <div class="movie-title">星际穿越</div>
+                            <div class="movie-year">2014年</div>
+                            <div class="movie-desc">诺兰的科幻巨作，探索时间、空间与爱的深刻主题，视觉效果震撼。</div>
+                            <div class="movie-rating">评分：9.3/10</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 游戏网站推荐 -->
+            <section class="entertainment-section">
+                <h3 class="section-title">游戏网站</h3>
+                <div class="game-sites">
+                    <a href="https://www.steam.com" target="_blank" class="site-card">
+                        <div class="site-name">Steam</div>
+                        <div class="site-desc">全球最大的数字游戏发行平台，拥有丰富的游戏库和社区功能。</div>
+                        <div class="site-tag">PC游戏</div>
+                    </a>
+                    <a href="https://www.nintendo.com" target="_blank" class="site-card">
+                        <div class="site-name">Nintendo</div>
+                        <div class="site-desc">任天堂官方平台，马里奥、塞尔达等经典IP的官方发布渠道。</div>
+                        <div class="site-tag">主机游戏</div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 小游戏推荐 -->
+            <section class="entertainment-section">
+                <h3 class="section-title">小游戏推荐</h3>
+                <div class="mini-games">
+                    <a href="https://2048game.com" target="_blank" class="game-card">
+                        <div class="game-icon">🎮</div>
+                        <div class="game-name">2048</div>
+                        <div class="game-desc">经典数字合并游戏，简单易上手，挑战你的逻辑思维。</div>
+                    </a>
+                    <a href="https://www.crazygames.com" target="_blank" class="game-card">
+                        <div class="game-icon">🎯</div>
+                        <div class="game-name">Crazy Games</div>
+                        <div class="game-desc">在线小游戏集合，包含各种类型的休闲游戏。</div>
+                    </a>
+                    <a href="https://www.kongregate.com" target="_blank" class="game-card">
+                        <div class="game-icon">🎲</div>
+                        <div class="game-name">Kongregate</div>
+                        <div class="game-desc">独立游戏平台，发现更多创意十足的小游戏作品。</div>
+                    </a>
+                </div>
+            </section>
         </section>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2023 我的个人博客. All rights reserved.</p>
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
         </div>
     </footer>
 

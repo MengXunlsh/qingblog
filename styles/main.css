@@ -78,6 +78,14 @@ main {
     display: none;
 }
 
+/* 娱乐页面特殊处理 */
+#entertainment.content-section {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    display: block !important;
+}
+
 .content-section.active {
     display: block;
 }
