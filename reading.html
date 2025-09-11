@@ -10,7 +10,7 @@
 <body>
     <header>
         <div class="container">
-            <h1 class="logo">我的个人博客</h1>
+            <h1 class="logo">清</h1>
             <nav>
                 <ul class="nav-links">
                     <li><a href="index.html">首页</a></li>
@@ -35,32 +35,158 @@
         <section id="recommended-books">
             <h3 class="section-title">推荐阅读</h3>
             <div class="books-grid">
-                <a href="https://book.douban.com/subject/2567698/" target="_blank" class="book-card-link">
-                    <div class="book-card">
-                        <div class="book-cover" style="background: url(image/三体.png) center/cover no-repeat;"></div>
-                        <div class="book-info">
-                            <h3>《三体》</h3>
-                            <p class="book-description">刘慈欣的科幻巨作，描绘了人类文明与外星文明的碰撞与博弈。</p>
-                            <div class="book-meta">
-                                <span class="book-date">发布于 2024年5月1日</span>
-                                <span class="book-tag">科幻小说</span>
+                <div class="book-card">
+                    <div class="book-cover" style="background: url(image/三体.png) center/cover no-repeat;"></div>
+                    <div class="book-info">
+                        <h3>《三体》</h3>
+                        <p class="book-description">刘慈欣的科幻巨作，描绘了人类文明与外星文明的碰撞与博弈。</p>
+                        <div class="book-rating">
+                            <div class="stars">
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                            </div>
+                            <span class="rating-text">5.0/5.0</span>
+                        </div>
+                        <div class="book-meta">
+                            <span class="book-date">发布于 2024年5月1日</span>
+                            <span class="book-tag">科幻小说</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="action-btn like-btn" data-liked="false">
+                                <span class="icon">❤️</span>
+                                <span class="count">128</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <span class="icon">💬</span>
+                                <span class="count">23</span>
+                            </button>
+                            <button class="action-btn favorite-btn" data-favorited="false">
+                                <span class="icon">⭐</span>
+                                <span class="text">收藏</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span class="icon">📤</span>
+                                <span class="text">分享</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="book-comments">
+                        <div class="comments-header">
+                            <h4>读者评论</h4>
+                            <button class="add-comment-btn">写评论</button>
+                        </div>
+                        <div class="comments-list">
+                            <div class="comment-item">
+                                <div class="comment-avatar">👤</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">游客</div>
+                                    <div class="comment-text">这本书真的改变了我对科幻小说的认知，刘慈欣的想象力太丰富了！</div>
+                                    <div class="comment-meta">
+                                        <span class="comment-date">2024-05-15</span>
+                                        <button class="comment-like">👍 12</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-item">
+                                <div class="comment-avatar">👤</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">游客</div>
+                                    <div class="comment-text">三体三部曲中最喜欢这一部，黑暗森林法则让人深思。</div>
+                                    <div class="comment-meta">
+                                        <span class="comment-date">2024-05-10</span>
+                                        <button class="comment-like">👍 8</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comment-form" style="display: none;">
+                            <textarea placeholder="写下你的读后感..." class="comment-input"></textarea>
+                            <div class="comment-form-actions">
+                                <button class="submit-comment">发布评论</button>
+                                <button class="cancel-comment">取消</button>
                             </div>
                         </div>
                     </div>
-                </a>
-                <a href="https://book.douban.com/subject/1770782/" target="_blank" class="book-card-link">
-                    <div class="book-card">
-                        <div class="book-cover" style="background: url(image/追风筝的人.png) center/cover no-repeat;"></div>
-                        <div class="book-info">
-                            <h3>《追风筝的人》</h3>
-                            <p class="book-description">卡勒德·胡赛尼的代表作，讲述了一个关于救赎与成长的感人故事。</p>
-                            <div class="book-meta">
-                                <span class="book-date">发布于 2023年12月10日</span>
-                                <span class="book-tag">文学经典</span>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover" style="background: url(image/追风筝的人.png) center/cover no-repeat;"></div>
+                    <div class="book-info">
+                        <h3>《追风筝的人》</h3>
+                        <p class="book-description">卡勒德·胡赛尼的代表作，讲述了一个关于救赎与成长的感人故事。</p>
+                        <div class="book-rating">
+                            <div class="stars">
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                                <span class="star active">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <span class="rating-text">4.0/5.0</span>
+                        </div>
+                        <div class="book-meta">
+                            <span class="book-date">发布于 2023年12月10日</span>
+                            <span class="book-tag">文学经典</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="action-btn like-btn" data-liked="false">
+                                <span class="icon">❤️</span>
+                                <span class="count">95</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <span class="icon">💬</span>
+                                <span class="count">18</span>
+                            </button>
+                            <button class="action-btn favorite-btn" data-favorited="false">
+                                <span class="icon">⭐</span>
+                                <span class="text">收藏</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span class="icon">📤</span>
+                                <span class="text">分享</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="book-comments">
+                        <div class="comments-header">
+                            <h4>读者评论</h4>
+                            <button class="add-comment-btn">写评论</button>
+                        </div>
+                        <div class="comments-list">
+                            <div class="comment-item">
+                                <div class="comment-avatar">👤</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">游客</div>
+                                    <div class="comment-text">这是一本让人深思的书，关于友谊、背叛和救赎的故事让人感动。</div>
+                                    <div class="comment-meta">
+                                        <span class="comment-date">2024-01-20</span>
+                                        <button class="comment-like">👍 15</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-item">
+                                <div class="comment-avatar">👤</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">游客</div>
+                                    <div class="comment-text">胡赛尼的文笔很细腻，对阿富汗文化的描写很真实。</div>
+                                    <div class="comment-meta">
+                                        <span class="comment-date">2024-01-15</span>
+                                        <button class="comment-like">👍 7</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comment-form" style="display: none;">
+                            <textarea placeholder="写下你的读后感..." class="comment-input"></textarea>
+                            <div class="comment-form-actions">
+                                <button class="submit-comment">发布评论</button>
+                                <button class="cancel-comment">取消</button>
                             </div>
                         </div>
                     </div>
-                </a>
+                </div>
             </div>
         </section>
 
@@ -128,14 +254,14 @@
                             <h3>《活着》</h3>
                             <p class="book-description">余华的代表作之一，讲述了主人公福贵一生的坎坷经历，展现了一个普通人在历史变革中的命运。</p>
                             <div class="book-meta">
-                                <span class="book-date">发布于 2023年8月20日</span>
+                                <span class="book-date">发布于 2025年9月8日</span>
                                 <span class="book-tag">中国文学</span>
                             </div>
                         </div>
                     </div>
                 </a>
 
-                <a href="https://book.douban.com/subject/1082154/" target="_blank" class="book-card-link">
+                <a href="https://www.shuqi.com/book/53258.html" target="_blank" class="book-card-link">
                     <div class="book-card">
                         <div class="book-cover" style="background: url(image/斗破苍穹.png) center/cover no-repeat;"></div>
                         <div class="book-info">
@@ -151,27 +277,29 @@
 
                 <a href="https://book.douban.com/subject/1082154/" target="_blank" class="book-card-link">
                     <div class="book-card">
-                        <div class="book-cover" style="background: url('https://picsum.photos/300/200?random=3') center/cover no-repeat;"></div>
+                        <div class="book-cover" style="background: url(image/遮天.png) center/cover no-repeat;"></div>
                         <div class="book-info">
-                            <h3>《活着》</h3>
-                            <p class="book-description">余华的代表作之一，讲述了主人公福贵一生的坎坷经历，展现了一个普通人在历史变革中的命运。</p>
+                            <h3>《遮天》</h3>
+                            <p class="book-description">《遮天》小说是辰东所撰的一部仙侠小说，本书以九龙拉棺为引子，带出一个庞大的洪荒世界。
+                                九龙拉棺，究竟是回到了上古，还是来到了星空的彼岸？一个浩大的仙侠世界，
+                                光怪陆离，神秘无尽。热血似火山沸腾，激情若瀚海汹涌，欲望如深渊无止境。</p>
                             <div class="book-meta">
-                                <span class="book-date">发布于 2023年8月20日</span>
-                                <span class="book-tag">中国文学</span>
+                                <span class="book-date">发布于 2025年9月9日</span>
+                                <span class="book-tag">玄幻小说</span>
                             </div>
                         </div>
                     </div>
                 </a>
 
-                <a href="https://book.douban.com/subject/1082154/" target="_blank" class="book-card-link">
+                <a href="https://chuangshi.qq.com/chapter/20868264" target="_blank" class="book-card-link">
                     <div class="book-card">
-                        <div class="book-cover" style="background: url('https://picsum.photos/300/200?random=3') center/cover no-repeat;"></div>
+                        <div class="book-cover" style="background: url(image/诡秘之主.png) center/cover no-repeat;"></div>
                         <div class="book-info">
-                            <h3>《活着》</h3>
-                            <p class="book-description">余华的代表作之一，讲述了主人公福贵一生的坎坷经历，展现了一个普通人在历史变革中的命运。</p>
+                            <h3>《诡秘之主》</h3>
+                            <p class="book-description">《诡秘之主》是一部在起点上发布的西式奇幻小说，作者为爱潜水的乌贼。小说掺杂了克苏鲁风格、SCP基金会元素、第一次工业革命时代风情和蒸汽朋克情怀。</p>
                             <div class="book-meta">
                                 <span class="book-date">发布于 2023年8月20日</span>
-                                <span class="book-tag">中国文学</span>
+                                <span class="book-tag">蒸汽朋克</span>
                             </div>
                         </div>
                     </div>
@@ -187,5 +315,7 @@
     </footer>
 
     <script src="scripts/main.js"></script>
+    <script src="scripts/blog.js"></script>
+    <script src="scripts/reading-detail.js"></script>
 </body>
 </html>

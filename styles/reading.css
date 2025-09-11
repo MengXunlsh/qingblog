@@ -112,6 +112,10 @@
     transition: all 0.3s ease;
 }
 
+/* 列表页仅展示概况：隐藏互动元素（桌面与移动端通用） */
+#recommended-books .book-actions { display: none !important; }
+#recommended-books .book-comments { display: none !important; }
+
 #recommended-books .book-card:hover .book-info {
     padding: 0 20px;
 }
@@ -388,18 +392,44 @@
     
     /* 推荐书籍区域在移动端的响应式处理 */
     #recommended-books .book-card {
-        flex-direction: column;
+        flex-direction: row;
         padding: 15px;
+        min-height: 200px;
     }
     
     #recommended-books .book-cover {
-        width: 100%;
-        height: 200px;
-        min-width: auto;
+        width: 120px;
+        height: 160px;
+        min-width: 120px;
+        flex-shrink: 0;
     }
     
     #recommended-books .book-info {
-        padding: 15px 0 0 0;
+        padding: 0 15px;
+        flex: 1;
+    }
+    
+    #recommended-books .book-actions {
+        display: none; /* 列表页不展示点赞/收藏/分享 */
+    }
+    
+    #recommended-books .action-btn {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+    
+    #recommended-books .book-comments { display: none; }
+    
+    #recommended-books .comment-form {
+        margin-top: 10px;
+    }
+    
+    #recommended-books .comment-input {
+        min-height: 60px;
+    }
+    
+    #recommended-books .comment-form-actions {
+        justify-content: center;
     }
     
     /* 其他书籍区域在移动端的响应式处理 */
@@ -415,6 +445,245 @@
         min-height: auto;
         width: 100%;
     }
+}
+
+/* 博客元素样式 */
+.book-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+}
+
+.star {
+    color: #ddd;
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+}
+
+.star.active {
+    color: #ffd700;
+}
+
+.rating-text {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 20px;
+    background: #f5f5f5;
+    color: #666;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-1px);
+}
+
+.action-btn.liked {
+    background: #ff6b6b;
+    color: white;
+}
+
+.action-btn.favorited {
+    background: #ffd700;
+    color: #333;
+}
+
+.action-btn .icon {
+    font-size: 1rem;
+}
+
+.action-btn .count {
+    font-weight: 600;
+}
+
+.action-btn .text {
+    font-weight: 500;
+}
+
+/* 评论系统样式 */
+.book-comments {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.comments-header h4 {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0;
+}
+
+.add-comment-btn {
+    background: #4e54c8;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.add-comment-btn:hover {
+    background: #3a3f9e;
+}
+
+.comments-list {
+    margin-bottom: 15px;
+}
+
+.comment-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    background: #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.comment-text {
+    color: #555;
+    line-height: 1.4;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.comment-date {
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.comment-like {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.comment-like:hover {
+    background: #f0f0f0;
+    color: #ff6b6b;
+}
+
+.comment-form {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.comment-input {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #4e54c8;
+}
+
+.comment-form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.submit-comment, .cancel-comment {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.submit-comment {
+    background: #4e54c8;
+    color: white;
+}
+
+.submit-comment:hover {
+    background: #3a3f9e;
+}
+
+.cancel-comment {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.cancel-comment:hover {
+    background: #e0e0e0;
 }
 
 /* 加载动画 */

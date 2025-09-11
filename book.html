@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书详情 - 个人博客</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/reading.css">
+    <link rel="stylesheet" href="styles/anime.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">清</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="reading.html" class="active">阅读</a></li>
+                    <li><a href="music.html">歌曲</a></li>
+                    <li><a href="life.html">生活</a></li>
+                    <li><a href="entertainment.html">娱乐</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section active" style="max-width: 1100px; margin: 20px auto;">
+            <div class="detail-hero">
+                <div class="backdrop" id="backdrop"></div>
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <div class="poster" id="poster"></div>
+                    <div class="hero-meta">
+                        <h1 id="title">图书详情</h1>
+                        <div class="sub" id="sub"></div>
+                        <div class="score-badge">
+                            <span class="score" id="score">0.0</span>
+                            <span class="stars" id="stars">★★★★★</span>
+                            <span id="ratingText"></span>
+                        </div>
+                        <div class="actions-bar">
+                            <button class="action-btn like-btn" data-liked="false"><span class="icon">❤️</span><span class="count">0</span></button>
+                            <button class="action-btn favorite-btn" data-favorited="false"><span class="icon">⭐</span><span class="text">收藏</span></button>
+                            <button class="action-btn share-btn"><span class="icon">📤</span><span class="text">分享</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="panel">
+                    <h3>内容简介</h3>
+                    <p id="desc" style="margin-top:6px; line-height:1.8; color:#444;"></p>
+                </div>
+                <div class="panel">
+                    <h3>信息</h3>
+                    <div class="tag-list" id="tags"></div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top:20px;">
+                <h3>同类推荐</h3>
+                <div class="recommend-grid" id="recs"></div>
+            </div>
+
+            <div class="anime-comments" style="margin-top:20px;">
+                <div class="comments-header">
+                    <h4>读者评论</h4>
+                    <button class="add-comment-btn">写评论</button>
+                </div>
+                <div class="comments-list" id="commentsList"></div>
+                <div class="comment-form" style="display: none;">
+                    <textarea placeholder="写下你的读后感..." class="comment-input"></textarea>
+                    <div class="comment-form-actions">
+                        <button class="submit-comment">发布评论</button>
+                        <button class="cancel-comment">取消</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/blog.js"></script>
+    <script>
+    const BOOK_DATA = {
+        "三体": { poster: "image/三体.png", sub: "科幻小说", desc: "人类文明与外星文明的碰撞与博弈。", rating: 9.6, likes: 128, tags:["刘慈欣","科幻","雨果奖"], recs:[{title:"活着",poster:"image/活着.png"}], presetComments:[{author:"读者",text:"宏大想象力，硬核又浪漫。",date:"2025-03-10",likes:7}] },
+        "追风筝的人": { poster: "image/追风筝的人.png", sub: "文学经典", desc: "关于救赎与成长的感人故事。", rating: 8.8, likes: 95, tags:["卡勒德·胡赛尼","成长"], recs:[{title:"百年孤独",poster:"image/百年孤独.png"}], presetComments:[{author:"书友",text:"看完久久不能平静。",date:"2025-02-01",likes:5}] }
+    };
+
+    function q(n){return new URLSearchParams(location.search).get(n)}
+    function renderStars(c, r){const f=Math.round(Math.min(5,Math.max(0,r/2)));c.innerHTML='';for(let i=0;i<5;i++){const s=document.createElement('span');s.className='star'+(i<f?' active':'');s.textContent='★';c.appendChild(s)}}
+    document.addEventListener('DOMContentLoaded', function(){
+        const title = q('title');
+        const data = BOOK_DATA[title] || Object.values(BOOK_DATA)[0];
+        document.getElementById('title').textContent = title || '图书详情';
+        document.getElementById('sub').textContent = data.sub;
+        document.getElementById('desc').textContent = data.desc;
+        document.getElementById('poster').style.backgroundImage = `url(${data.poster})`;
+        document.getElementById('backdrop').style.backgroundImage = `url(${data.poster})`;
+        document.getElementById('ratingText').textContent = `${data.rating}/10`;
+        document.getElementById('score').textContent = data.rating.toFixed(1);
+        renderStars(document.getElementById('stars'), data.rating);
+        document.querySelector('.like-btn .count').textContent = data.likes;
+
+        const tagWrap=document.getElementById('tags');(data.tags||[]).forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;tagWrap.appendChild(s)});
+        const recs=document.getElementById('recs');(data.recs||[]).forEach(r=>{const d=document.createElement('div');d.className='rec-card';d.innerHTML=`<div class=\"rec-thumb\" style=\"background-image:url(${r.poster})\"></div><div class=\"rec-title\">${r.title}</div>`;d.addEventListener('click',()=>location.href=`book.html?title=${encodeURIComponent(r.title)}`);recs.appendChild(d)});
+        const list=document.getElementById('commentsList');(data.presetComments||[]).forEach(c=>{const item=document.createElement('div');item.className='comment-item';item.innerHTML=`<div class=\"comment-avatar\">👤</div><div class=\"comment-content\"><div class=\"comment-author\">${c.author}</div><div class=\"comment-text\">${c.text}</div><div class=\"comment-meta\"><span class=\"comment-date\">${c.date}</span><button class=\"comment-like\">👍 ${c.likes||0}</button></div></div>`;list.appendChild(item)});
+        list.querySelectorAll('.comment-like').forEach(btn=>btn.addEventListener('click',function(){const n=this.textContent.match(/\d+/);this.textContent=`👍 ${n?parseInt(n[0])+1:1}`}));
+    });
+    </script>
+</body>
+</html>
+
+
