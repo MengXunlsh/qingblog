@@ -10,7 +10,7 @@
 <body>
     <header>
         <div class="container">
-            <h1 class="logo">我的个人博客</h1>
+            <h1 class="logo">清</h1>
             <nav>
                 <ul class="nav-links">
                     <li><a href="index.html">首页</a></li>
@@ -30,64 +30,120 @@
                 <p>把日常的光与影、趣事与感悟，装进这本小小的生活册。</p>
             </div>
 
-            <!-- 推荐动态（类似说说/朋友圈） -->
-            <section id="featured-moments">
-                <h3 class="section-title">最近动态</h3>
-                <div class="container">
-                    <div class="moments-list">
-                        <div class="moment-item">
-                            <div class="moment-avatar" style="background-image: url('https://picsum.photos/id/1005/100/100');"></div>
-                            <div class="moment-content">
-                                <div class="moment-text">在街角的小店尝到了久违的手冲咖啡，果酸清爽，心情也跟着明朗起来。</div>
-                                <div class="moment-meta">发布于 2025-09-08 · 城市：杭州</div>
-                            </div>
-                        </div>
-                        <div class="moment-item">
-                            <div class="moment-avatar" style="background-image: url('https://picsum.photos/id/1011/100/100');"></div>
-                            <div class="moment-content">
-                                <div class="moment-text">晚风穿过梧桐，带走了白天的燥热。跑步 5km 结束，一切都刚刚好。</div>
-                                <div class="moment-meta">发布于 2025-09-06 · 天气：多云</div>
-                            </div>
-                        </div>
-                        <div class="moment-item">
-                            <div class="moment-avatar" style="background-image: url('https://picsum.photos/id/1027/100/100');"></div>
-                            <div class="moment-content">
-                                <div class="moment-text">整理照片时翻出一张老家院子的黄昏，忽然很想念夏天的知了叫。</div>
-                                <div class="moment-meta">发布于 2025-08-30 · 心情：想家</div>
-                            </div>
-                        </div>
+            <!-- 文章流动轮播 -->
+            <section id="life-articles">
+                <h3 class="section-title">生活文章</h3>
+                <div class="articles-flow">
+                    <div class="articles-flow-container" id="articlesFlowContainer">
+                        <!-- 文章流动项将通过JavaScript动态生成 -->
+                    </div>
+                    
+                    <!-- 流动控制按钮 -->
+                    <div class="flow-controls">
+                        <button class="flow-btn" onclick="previousArticle()">← 上一篇</button>
+                        <button class="flow-btn" onclick="toggleAutoFlow()" id="autoFlowBtn">暂停自动</button>
+                        <button class="flow-btn" onclick="nextArticle()">下一篇 →</button>
+                    </div>
+                    
+                    <!-- 流动指示器 -->
+                    <div class="flow-indicators" id="flowIndicators">
+                        <!-- 指示器将通过JavaScript动态生成 -->
                     </div>
                 </div>
             </section>
 
-            <!-- 文章卡片网格 -->
-            <section id="life-articles">
-                <h3 class="section-title">生活文章</h3>
-                <div class="articles-grid">
-                    <a class="post-card" href="life-article-1.html" target="_blank">
-                        <div class="post-cover" style="background-image: url('https://picsum.photos/id/1035/600/400');"></div>
-                        <div class="post-body">
-                            <div class="post-title">关于慢生活的 7 个小习惯</div>
-                            <div class="post-excerpt">起床后先喝一杯温水、散步代替刷短视频、用纸笔列计划……</div>
-                            <div class="post-meta">发布于 2025-09-01</div>
+            <!-- 推荐动态轮播 -->
+            <section id="featured-moments">
+                <h3 class="section-title">最近动态</h3>
+                <div class="moments-carousel">
+                    <div class="moments-container" id="momentsContainer">
+                        <!-- 第一组动态 -->
+                        <div class="moments-group">
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/咖啡.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">在街角的小店尝到了久违的手冲咖啡，果酸清爽，心情也跟着明朗起来。</div>
+                                    <div class="moment-meta">发布于 2025-09-08 · 城市：杭州</div>
+                                </div>
+                            </div>
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/梧桐树.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">晚风穿过梧桐，带走了白天的燥热。跑步 5km 结束，一切都刚刚好。</div>
+                                    <div class="moment-meta">发布于 2025-09-06 · 天气：多云</div>
+                                </div>
+                            </div>
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/知了.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">整理照片时翻出一张老家院子的黄昏，忽然很想念夏天的知了叫。</div>
+                                    <div class="moment-meta">发布于 2025-08-30 · 心情：想家</div>
+                                </div>
+                            </div>
                         </div>
-                    </a>
-                    <a class="post-card" href="life-article-2.html" target="_blank">
-                        <div class="post-cover" style="background-image: url('https://picsum.photos/id/1043/600/400');"></div>
-                        <div class="post-body">
-                            <div class="post-title">厨房实验：一次成功的烤鸡</div>
-                            <div class="post-excerpt">腌制 12 小时、200℃ 烘烤 45 分钟，皮脆肉嫩，家人都说好吃。</div>
-                            <div class="post-meta">发布于 2025-08-22</div>
+                        <!-- 第二组动态 -->
+                        <div class="moments-group">
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/薄荷.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">今天在阳台种下了薄荷种子，期待它们发芽的那一天。绿色总是能给人希望。</div>
+                                    <div class="moment-meta">发布于 2025-08-25 · 活动：园艺</div>
+                                </div>
+                            </div>
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/围巾.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">手工编织的第一条围巾终于完成了，虽然针脚不够整齐，但很有成就感。</div>
+                                    <div class="moment-meta">发布于 2025-08-18 · 心情：满足</div>
+                                </div>
+                            </div>
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/城市.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">深夜的城市很安静，只有路灯和偶尔经过的车辆。这样的夜晚适合思考人生。</div>
+                                    <div class="moment-meta">发布于 2025-08-12 · 时间：深夜</div>
+                                </div>
+                            </div>
                         </div>
-                    </a>
-                    <a class="post-card" href="life-article-3.html" target="_blank">
-                        <div class="post-cover" style="background-image: url('https://picsum.photos/id/1056/600/400');"></div>
-                        <div class="post-body">
-                            <div class="post-title">周末徒步：山谷里的风</div>
-                            <div class="post-excerpt">沿着溪流一路向上，阳光在树叶间跳跃，像极了小时候的夏天。</div>
-                            <div class="post-meta">发布于 2025-08-10</div>
+                        <!-- 第三组动态 -->
+                        <div class="moments-group">
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/百年孤独.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">读完了《百年孤独》，马尔克斯的文字总是那么魔幻而深刻，让人回味无穷。</div>
+                                    <div class="moment-meta">发布于 2025-08-05 · 活动：阅读</div>
+                                </div>
+                            </div>
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/瑜伽.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">尝试了新的瑜伽动作，身体虽然僵硬，但内心却变得更加柔软。</div>
+                                    <div class="moment-meta">发布于 2025-07-28 · 活动：瑜伽</div>
+                                </div>
+                            </div>
+                            <div class="moment-item">
+                                <div class="moment-avatar" style="background-image: url('image/野餐.png');"></div>
+                                <div class="moment-content">
+                                    <div class="moment-text">和朋友一起做了一顿丰盛的晚餐，美食和友谊都是生活中最美好的调味料。</div>
+                                    <div class="moment-meta">发布于 2025-07-20 · 活动：聚餐</div>
+                                </div>
+                            </div>
                         </div>
-                    </a>
+                    </div>
+                    
+                    <!-- 动态轮播控制按钮 -->
+                    <div class="moments-controls">
+                        <button class="moments-btn active" onclick="showMomentsSlide(0)">第1组</button>
+                        <button class="moments-btn" onclick="showMomentsSlide(1)">第2组</button>
+                        <button class="moments-btn" onclick="showMomentsSlide(2)">第3组</button>
+                    </div>
+                    
+                    <!-- 动态轮播指示器 -->
+                    <div class="moments-indicators">
+                        <span class="moments-indicator active" onclick="showMomentsSlide(0)"></span>
+                        <span class="moments-indicator" onclick="showMomentsSlide(1)"></span>
+                        <span class="moments-indicator" onclick="showMomentsSlide(2)"></span>
+                    </div>
                 </div>
             </section>
 
@@ -109,8 +165,8 @@
                         <div class="timeline-title">种下第一盆薄荷</div>
                         <div class="timeline-desc">清新的香气在窗口蔓延，夏天有了绿意和气泡水。</div>
                         <div class="timeline-meta">2025-04-28</div>
-                    </div>
                 </div>
+            </div>
             </section>
         </section>
     </main>
@@ -122,5 +178,6 @@
     </footer>
 
     <script src="scripts/main.js"></script>
+    <script src="scripts/life.js"></script>
 </body>
 </html>

@@ -26,12 +26,12 @@
     opacity: 0.95;
 }
 
-/* 推荐动态（像动态流/说说） */
+/* 推荐动态轮播 */
 #featured-moments {
     background: rgba(255, 255, 255, 0.12);
     margin: 40px 0;
     padding: 20px;
-    border-radius: 15px;
+    border-radius: 10px;
     backdrop-filter: blur(10px);
 }
 
@@ -39,13 +39,28 @@
     font-size: 1.7rem;
     color: #fff;
     text-align: center;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.25);
 }
 
-.moments-list {
+.moments-carousel {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.moments-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.moments-group {
+    min-width: 100%;
     display: flex;
     flex-direction: column;
+    gap: 14px;
 }
 
 .moment-item {
@@ -57,9 +72,13 @@
     align-items: flex-start;
     gap: 12px;
     border-left: 4px solid #4e54c8;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.moment-item + .moment-item { margin-top: 14px; }
+.moment-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
 
 .moment-avatar {
     width: 44px;
@@ -74,12 +93,61 @@
 .moment-text { line-height: 1.6; margin-bottom: 8px; }
 .moment-meta { color: #777; font-size: 0.9rem; }
 
-/* 文章卡片网格 */
+/* 动态轮播控制 */
+.moments-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.moments-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.moments-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.moments-btn.active {
+    background: #4e54c8;
+}
+
+.moments-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.moments-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.moments-indicator.active {
+    background: #4e54c8;
+    transform: scale(1.2);
+}
+
+/* 文章流动轮播 */
 #life-articles {
     background: rgba(255, 255, 255, 0.12);
     margin: 40px 0;
     padding: 20px;
-    border-radius: 15px;
+    border-radius: 10px;
     backdrop-filter: blur(10px);
 }
 
@@ -87,16 +155,190 @@
     font-size: 1.7rem;
     color: #fff;
     text-align: center;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.25);
 }
 
-.articles-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+.articles-flow {
+    position: relative;
     max-width: 1200px;
     margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.articles-flow-container {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+    gap: 20px;
+}
+
+.article-flow-item {
+    min-width: calc(33.333% - 14px);
+    flex-shrink: 0;
+    transition: all 0.6s ease-in-out;
+    position: relative;
+}
+
+/* 文章卡片在流动模式下的样式 */
+.article-flow-item .post-card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.6s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    position: relative;
+}
+
+/* 主体文章样式（中间） */
+.article-flow-item.center .post-card {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    z-index: 3;
+}
+
+.article-flow-item.center .post-card::before {
+    content: "当前阅读";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #4e54c8;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    z-index: 4;
+}
+
+/* 预览文章样式（左右） */
+.article-flow-item.preview .post-card {
+    transform: scale(0.9);
+    opacity: 0.7;
+    z-index: 1;
+}
+
+.article-flow-item.preview .post-card::before {
+    content: "预览";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(78, 84, 200, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    z-index: 2;
+}
+
+/* 文章封面 */
+.article-flow-item .post-cover {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.6s ease;
+}
+
+.article-flow-item.center .post-cover {
+    height: 220px;
+}
+
+/* 文章信息 */
+.article-flow-item .post-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.article-flow-item .post-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #4e54c8;
+    margin-bottom: 4px;
+    transition: all 0.6s ease;
+}
+
+.article-flow-item.center .post-title {
+    font-size: 1.2rem;
+}
+
+.article-flow-item .post-excerpt {
+    color: #444;
+    line-height: 1.5;
+    flex-grow: 1;
+    font-size: 0.9rem;
+    transition: all 0.6s ease;
+}
+
+.article-flow-item.center .post-excerpt {
+    font-size: 1rem;
+}
+
+.article-flow-item .post-meta {
+    color: #777;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* 流动控制 */
+.flow-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.flow-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.flow-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.flow-btn:active {
+    transform: translateY(0);
+}
+
+/* 流动指示器 */
+.flow-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.flow-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.flow-indicator.active {
+    background: #4e54c8;
+    transform: scale(1.3);
+}
+
+.flow-indicator:hover {
+    background: rgba(255, 255, 255, 0.5);
 }
 
 .post-card {
