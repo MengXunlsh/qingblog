@@ -10,7 +10,7 @@
 <body>
     <header>
         <div class="container">
-            <h1 class="logo">我的个人博客</h1>
+            <h1 class="logo">清</h1>
             <nav>
                 <ul class="nav-links">
                     <li><a href="index.html">首页</a></li>
@@ -33,9 +33,12 @@
             <!-- 推荐歌曲榜单（含播放器） -->
             <section id="recommended-tracks">
                 <h3 class="section-title">推荐歌曲</h3>
+                <div style="text-align: right; padding: 0 20px 10px 0;">
+                    <a href="more-music.html" style="color: #fff; background: rgba(102, 126, 234, 0.8); padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px;">更多歌曲 &gt;</a>
+                </div>
                 <div class="track-list">
                     <div class="track-card">
-                        <div class="cover" style="background-image: url('https://picsum.photos/id/237/200/200');"></div>
+                        <div class="cover" style="background-image: url('image/夜空中最亮的星.png');"></div>
                         <div class="track-info">
                             <div class="track-title">夜空中最亮的星</div>
                             <div class="artist">逃跑计划</div>
@@ -44,14 +47,21 @@
                         </div>
                         <div class="player">
                             <audio controls preload="none">
-                                <source src="https://file-examples.com/storage/fe9f2f08374e17b2e2c5d1f/2017/11/file_example_MP3_700KB.mp3" type="audio/mpeg">
+                                <source src='MP3/夜空中最亮的星.mp3' type="audio/mpeg">
                                 您的浏览器不支持音频播放。
                             </audio>
                         </div>
+                        <div class="mv-button">
+                            <button class="mv-btn" onclick="playMV('MP4/夜空中最亮的星.mp4')">
+                                <i class="mv-icon">🎬</i>
+                                <span>MV</span>
+                            </button>
+                        </div>
+                        <a href="https://music.163.com/#/song?id=25706282" target="_blank" style="display: block; text-align: center; padding: 8px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; margin: 10px; width: 80px;">网易云</a>
                     </div>
 
                     <div class="track-card">
-                        <div class="cover" style="background-image: url('https://picsum.photos/id/1027/200/200');"></div>
+                        <div class="cover" style="background-image: url('image/平凡之路.png');"></div>
                         <div class="track-info">
                             <div class="track-title">平凡之路</div>
                             <div class="artist">朴树</div>
@@ -60,14 +70,21 @@
                         </div>
                         <div class="player">
                             <audio controls preload="none">
-                                <source src="https://file-examples.com/storage/fe9f2f08374e17b2e2c5d1f/2017/11/file_example_MP3_700KB.mp3" type="audio/mpeg">
+                                <source src='MP3/平凡之路.mp3' type="audio/mpeg">
                                 您的浏览器不支持音频播放。
                             </audio>
                         </div>
+                        <div class="mv-button">
+                            <button class="mv-btn" onclick="playMV('MP4/平凡之路.mp4')">
+                                <i class="mv-icon">🎬</i>
+                                <span>MV</span>
+                            </button>
+                        </div>
+                        <a href="https://music.163.com/#/song?id=28949444" target="_blank" style="display: block; text-align: center; padding: 8px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; margin: 10px; width: 80px;">网易云</a>
                     </div>
 
                     <div class="track-card">
-                        <div class="cover" style="background-image: url('https://picsum.photos/id/1005/200/200');"></div>
+                        <div class="cover" style="background-image: url('image/那些你很冒险的梦.png');"></div>
                         <div class="track-info">
                             <div class="track-title">那些你很冒险的梦</div>
                             <div class="artist">林俊杰</div>
@@ -76,10 +93,17 @@
                         </div>
                         <div class="player">
                             <audio controls preload="none">
-                                <source src="https://file-examples.com/storage/fe9f2f08374e17b2e2c5d1f/2017/11/file_example_MP3_700KB.mp3" type="audio/mpeg">
+                                <source src='MP3/那些你很冒险的梦.mp3' type="audio/mpeg">
                                 您的浏览器不支持音频播放。
                             </audio>
                         </div>
+                        <div class="mv-button">
+                            <button class="mv-btn" onclick="playMV('MP4/那些你很冒险的梦.mp4')">
+                                <i class="mv-icon">🎬</i>
+                                <span>MV</span>
+                            </button>
+                        </div>
+                        <a href="https://music.163.com/#/song?id=28285988" target="_blank" style="display: block; text-align: center; padding: 8px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; margin: 10px; width: 80px;">网易云</a>
                     </div>
                 </div>
             </section>
@@ -88,16 +112,20 @@
             <section id="featured-artists">
                 <h3 class="section-title">优秀歌手</h3>
                 <div class="artists-container">
-                    <div class="artist-card">
-                        <div class="artist-name">陈奕迅</div>
-                        <div class="artist-desc">情绪拿捏大师，从细碎日常里唱出成年人的柔软与坚强。</div>
-                        <div class="artist-meta">代表作：K歌之王、十年、浮夸</div>
-                    </div>
-                    <div class="artist-card">
-                        <div class="artist-name">周杰伦</div>
-                        <div class="artist-desc">将流行、R&B与中国风巧妙融合，影响华语乐坛二十余年。</div>
-                        <div class="artist-meta">代表作：青花瓷、七里香、夜曲</div>
-                    </div>
+                    <a href="https://music.163.com/#/artist/album?id=2116" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div class="artist-card">
+                            <div class="artist-name">陈奕迅</div>
+                            <div class="artist-desc">情绪拿捏大师，从细碎日常里唱出成年人的柔软与坚强。</div>
+                            <div class="artist-meta">代表作：K歌之王、十年、浮夸</div>
+                        </div>
+                    </a>
+                    <a href="https://music.163.com/#/artist/album?id=6452" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div class="artist-card">
+                            <div class="artist-name">周杰伦</div>
+                            <div class="artist-desc">将流行、R&B与中国风巧妙融合，影响华语乐坛二十余年。</div>
+                            <div class="artist-meta">代表作：青花瓷、七里香、夜曲</div>
+                        </div>
+                    </a>
                 </div>
             </section>
 
@@ -106,13 +134,14 @@
                 <h3 class="section-title">其他歌曲</h3>
                 <div class="tracks-grid">
                     <div class="track-card">
-                        <div class="cover" style="background-image: url('https://picsum.photos/id/1011/400/300');"></div>
+                        <div class="cover" style="background-image: url('image/起风了.png');"></div>
                         <div class="track-info">
                             <div class="track-title">起风了</div>
                             <div class="artist">买辣椒也用券</div>
                             <div class="desc">风吹起回忆，也吹散了遗憾。</div>
                             <div class="meta">分享于 2025-09-08</div>
                         </div>
+                        <a href="https://music.163.com/#/song?id=2010244551" target="_blank" style="display: block; text-align: center; padding: 10px; background: #667eea; color: white; text-decoration: none; margin: 10px; border-radius: 5px;">网易云音乐</a>
                     </div>
                     <div class="track-card">
                         <div class="cover" style="background-image: url('https://picsum.photos/id/1016/400/300');"></div>
@@ -122,6 +151,7 @@
                             <div class="desc">背对着光走，也要记得抬头看星空。</div>
                             <div class="meta">分享于 2025-09-08</div>
                         </div>
+                        <a href="https://music.163.com/#/song?id=1858732905" target="_blank" style="display: block; text-align: center; padding: 10px; background: #667eea; color: white; text-decoration: none; margin: 10px; border-radius: 5px;">网易云音乐</a>
                     </div>
                     <div class="track-card">
                         <div class="cover" style="background-image: url('https://picsum.photos/id/1020/400/300');"></div>
@@ -131,6 +161,7 @@
                             <div class="desc">学会适应，才不至于在爱里迷失。</div>
                             <div class="meta">分享于 2025-09-08</div>
                         </div>
+                        <a href="https://music.163.com/#/song?id=1942113417" target="_blank" style="display: block; text-align: center; padding: 10px; background: #667eea; color: white; text-decoration: none; margin: 10px; border-radius: 5px;">网易云音乐</a>
                     </div>
                 </div>
             </section>
@@ -144,5 +175,6 @@
     </footer>
 
     <script src="scripts/main.js"></script>
+    <script src="scripts/music.js"></script>
 </body>
 </html>

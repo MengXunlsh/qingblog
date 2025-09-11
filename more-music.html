@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更多歌曲</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/music.css">
+  <style>
+    .grid {
+      max-width: 1100px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .thumb {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+    
+    .title {
+      font-weight: 700;
+      color: #4e54c8;
+    }
+    
+    .artist {
+      color: #666;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .meta {
+      color: #666;
+      font-size: 12px;
+    }
+    
+    .desc {
+      color: #444;
+      font-size: 14px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    
+    .toolbar {
+      max-width: 1100px;
+      margin: 10px auto;
+      text-align: right;
+    }
+    
+    .toolbar input {
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 260px;
+    }
+    
+    .btn-netease {
+      display: inline-block;
+      padding: 8px 12px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 14px;
+      text-align: center;
+      margin-top: auto;
+    }
+    
+    @media(max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">清</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="reading.html">阅读</a></li>
+          <li><a href="music.html">歌曲</a></li>
+          <li><a href="life.html">生活</a></li>
+          <li><a href="entertainment.html">娱乐</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="content-section active">
+      <h3 class="section-title">更多歌曲</h3>
+      <div class="toolbar">
+        <input id="search" placeholder="搜索歌曲（回车）" />
+      </div>
+      <div id="list" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 清的个人博客. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/more-music.js"></script>
+</body>
+</html>
