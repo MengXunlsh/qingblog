@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动漫详情 - 个人博客</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/article.css">
+    <link rel="stylesheet" href="styles/entertainment.css">
+    <link rel="stylesheet" href="styles/anime.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">清</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="reading.html">阅读</a></li>
+                    <li><a href="music.html">歌曲</a></li>
+                    <li><a href="life.html">生活</a></li>
+                    <li><a href="entertainment.html" class="active">娱乐</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section active" style="max-width: 1100px; margin: 20px auto;">
+            <div class="detail-hero" id="hero">
+                <div class="backdrop" id="backdrop"></div>
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <div class="poster" id="poster"></div>
+                    <div class="hero-meta">
+                        <h1 id="title">动漫详情</h1>
+                        <div class="sub" id="sub"></div>
+                        <div class="score-badge">
+                            <span class="score" id="score">0.0</span>
+                            <span class="stars" id="stars">★★★★★</span>
+                            <span id="ratingText"></span>
+                        </div>
+                        <div class="actions-bar anime-actions">
+                            <button class="action-btn like-btn" data-liked="false"><span class="icon">❤️</span><span class="count">0</span></button>
+                            <button class="action-btn favorite-btn" data-favorited="false"><span class="icon">⭐</span><span class="text">收藏</span></button>
+                            <button class="action-btn share-btn"><span class="icon">📤</span><span class="text">分享</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="panel">
+                    <h3>剧情简介</h3>
+                    <p id="desc" style="margin-top:6px; line-height:1.8; color:#444;"></p>
+                </div>
+                <div class="panel">
+                    <h3>信息</h3>
+                    <div class="tag-list" id="tags"></div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top:20px;">
+                <h3>相关推荐</h3>
+                <div class="recommend-grid" id="recs"></div>
+            </div>
+
+            <div class="anime-comments" style="margin-top:20px;">
+                <div class="comments-header">
+                    <h4>观众评论</h4>
+                    <button class="add-comment-btn">写评论</button>
+                </div>
+                <div class="comments-list" id="commentsList"></div>
+                <div class="comment-form" style="display: none;">
+                    <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                    <div class="comment-form-actions">
+                        <button class="submit-comment">发布评论</button>
+                        <button class="cancel-comment">取消</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/blog.js"></script>
+    <script>
+    // 简单的静态数据映射，可按需迁移到独立文件
+    const ANIME_DATA = {
+        "进击的巨人": {
+            poster: "image/进击的巨人.png",
+            genre: "动作 / 剧情 / 奇幻",
+            desc: "人类与巨人的生存之战，剧情紧凑，画面震撼，值得反复观看的经典之作。",
+            rating: 9.5,
+            likes: 256,
+            tags: ["TV", "MAPPA", "热血", "战斗"],
+            recs: [
+                { title: "鬼灭之刃", poster: "image/鬼灭之刃.png" },
+                { title: "你的名字", poster: "image/你的名字.png" }
+            ],
+            presetComments: [
+                { author: "游客", text: "剧情紧凑高燃，作画细节拉满！", date: "2025-03-01", likes: 12 },
+                { author: "动漫迷", text: "世界观设定太顶了，强推！", date: "2025-03-05", likes: 8 }
+            ]
+        },
+        "鬼灭之刃": {
+            poster: "image/鬼灭之刃.png",
+            genre: "动作 / 冒险 / 超自然",
+            desc: "炭治郎为了拯救变成鬼的妹妹而踏上斩鬼之路，画面精美，情感真挚。",
+            rating: 9.2,
+            likes: 198,
+            tags: ["剧场版", "热血", "兄妹"],
+            recs: [
+                { title: "进击的巨人", poster: "image/进击的巨人.png" },
+                { title: "你的名字", poster: "image/你的名字.png" }
+            ],
+            presetComments: [
+                { author: "路人甲", text: "配乐一响就起鸡皮疙瘩。", date: "2025-02-11", likes: 10 }
+            ]
+        },
+        "你的名字": {
+            poster: "image/你的名字.png",
+            genre: "爱情 / 奇幻 / 剧情",
+            desc: "新海诚的经典之作，时空交错的爱情故事，每一帧都是壁纸级别的美。",
+            rating: 9.0,
+            likes: 167,
+            tags: ["电影", "新海诚", "青春"],
+            recs: [
+                { title: "鬼灭之刃", poster: "image/鬼灭之刃.png" },
+                { title: "进击的巨人", poster: "image/进击的巨人.png" }
+            ],
+            presetComments: [
+                { author: "影迷", text: "每一帧都是壁纸，音乐绝美。", date: "2025-01-20", likes: 6 }
+            ]
+        }
+    };
+
+    function getQueryParam(name) {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(name);
+    }
+
+    function renderStars(container, rating) {
+        const full = Math.round(Math.min(5, Math.max(0, rating / 2)));
+        container.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+            const span = document.createElement('span');
+            span.className = 'star' + (i < full ? ' active' : '');
+            span.textContent = '★';
+            container.appendChild(span);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const title = getQueryParam('title');
+        const data = ANIME_DATA[title] || Object.values(ANIME_DATA)[0];
+
+        document.getElementById('title').textContent = title || '动漫详情';
+        document.getElementById('sub').textContent = data.genre;
+        document.getElementById('desc').textContent = data.desc;
+        document.getElementById('poster').style.backgroundImage = `url(${data.poster})`;
+        document.getElementById('backdrop').style.backgroundImage = `url(${data.poster})`;
+        document.getElementById('ratingText').textContent = `${data.rating}/10`;
+        document.getElementById('score').textContent = data.rating.toFixed(1);
+        renderStars(document.getElementById('stars'), data.rating);
+
+        const likeCount = document.querySelector('.like-btn .count');
+        likeCount.textContent = data.likes;
+
+        // 渲染标签
+        const tagWrap = document.getElementById('tags');
+        (data.tags || []).forEach(t => {
+            const span = document.createElement('span');
+            span.className = 'tag';
+            span.textContent = t;
+            tagWrap.appendChild(span);
+        });
+
+        // 渲染相关推荐
+        const recs = document.getElementById('recs');
+        (data.recs || []).forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'rec-card';
+            div.innerHTML = `<div class="rec-thumb" style="background-image:url(${r.poster})"></div><div class="rec-title">${r.title}</div>`;
+            div.addEventListener('click', () => {
+                window.location.href = `anime.html?title=${encodeURIComponent(r.title)}`;
+            });
+            recs.appendChild(div);
+        });
+
+        // 渲染预设评论（仅前端临时显示）
+        const list = document.getElementById('commentsList');
+        (data.presetComments || []).forEach(c => {
+            const item = document.createElement('div');
+            item.className = 'comment-item';
+            item.innerHTML = `
+                <div class="comment-avatar">👤</div>
+                <div class="comment-content">
+                    <div class="comment-author">${c.author}</div>
+                    <div class="comment-text">${c.text}</div>
+                    <div class="comment-meta">
+                        <span class="comment-date">${c.date}</span>
+                        <button class="comment-like">👍 ${c.likes || 0}</button>
+                    </div>
+                </div>
+            `;
+            list.appendChild(item);
+        });
+
+        // 为预设评论绑定点赞（简化处理）
+        list.querySelectorAll('.comment-like').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const count = this.textContent.match(/\d+/);
+                const newCount = count ? parseInt(count[0]) + 1 : 1;
+                this.textContent = `👍 ${newCount}`;
+            });
+        });
+    });
+    </script>
+</body>
+</html>
+
+
