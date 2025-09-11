@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影详情 - 个人博客</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/article.css">
+    <link rel="stylesheet" href="styles/entertainment.css">
+    <link rel="stylesheet" href="styles/anime.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">清</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="reading.html">阅读</a></li>
+                    <li><a href="music.html">歌曲</a></li>
+                    <li><a href="life.html">生活</a></li>
+                    <li><a href="entertainment.html" class="active">娱乐</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section active" style="max-width: 1100px; margin: 20px auto;">
+            <div class="detail-hero">
+                <div class="backdrop" id="backdrop"></div>
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <div class="poster" id="poster"></div>
+                    <div class="hero-meta">
+                        <h1 id="title">电影详情</h1>
+                        <div class="sub" id="sub"></div>
+                        <div class="score-badge">
+                            <span class="score" id="score">0.0</span>
+                            <span class="stars" id="stars">★★★★★</span>
+                            <span id="ratingText"></span>
+                        </div>
+                        <div class="actions-bar">
+                            <button class="action-btn like-btn" data-liked="false"><span class="icon">❤️</span><span class="count">0</span></button>
+                            <button class="action-btn favorite-btn" data-favorited="false"><span class="icon">⭐</span><span class="text">收藏</span></button>
+                            <button class="action-btn share-btn"><span class="icon">📤</span><span class="text">分享</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="panel">
+                    <h3>剧情简介</h3>
+                    <p id="desc" style="margin-top:6px; line-height:1.8; color:#444;"></p>
+                </div>
+                <div class="panel">
+                    <h3>信息</h3>
+                    <div class="tag-list" id="tags"></div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top:20px;">
+                <h3>相关推荐</h3>
+                <div class="recommend-grid" id="recs"></div>
+            </div>
+
+            <div class="anime-comments" style="margin-top:20px;">
+                <div class="comments-header">
+                    <h4>观众评论</h4>
+                    <button class="add-comment-btn">写评论</button>
+                </div>
+                <div class="comments-list" id="commentsList"></div>
+                <div class="comment-form" style="display: none;">
+                    <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                    <div class="comment-form-actions">
+                        <button class="submit-comment">发布评论</button>
+                        <button class="cancel-comment">取消</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/blog.js"></script>
+    <script>
+    const MOVIE_DATA = {
+        "肖申克的救赎": {
+            poster: "image/肖申克的救赎.png",
+            sub: "1994年 / 剧情",
+            desc: "希望是美好的，也许是人间至善，而美好的事物永不消逝。经典中的经典。",
+            rating: 9.7,
+            likes: 342,
+            tags: ["弗兰克·德拉邦特", "蒂姆·罗宾斯", "自由"],
+            recs: [ { title: "星际穿越", poster: "image/星际穿越.png" } ],
+            presetComments: [ { author: "电影迷", text: "百看不厌的神作。", date: "2025-02-20", likes: 14 } ]
+        },
+        "星际穿越": {
+            poster: "image/星际穿越.png",
+            sub: "2014年 / 科幻",
+            desc: "探索时间、空间与爱的深刻主题，视觉效果震撼。",
+            rating: 9.3,
+            likes: 289,
+            tags: ["克里斯托弗·诺兰", "马修·麦康纳"],
+            recs: [ { title: "肖申克的救赎", poster: "image/肖申克的救赎.png" } ],
+            presetComments: [ { author: "科幻迷", text: "虫洞、五维空间设定太上头。", date: "2025-03-03", likes: 9 } ]
+        }
+    };
+
+    function q(name){return new URLSearchParams(location.search).get(name)}
+    function renderStars(container, rating){
+        const full = Math.round(Math.min(5, Math.max(0, rating/2)));
+        container.innerHTML='';
+        for(let i=0;i<5;i++){const s=document.createElement('span');s.className='star'+(i<full?' active':'');s.textContent='★';container.appendChild(s)}
+    }
+    document.addEventListener('DOMContentLoaded', function(){
+        const title = q('title');
+        const data = MOVIE_DATA[title] || Object.values(MOVIE_DATA)[0];
+        document.getElementById('title').textContent = title || '电影详情';
+        document.getElementById('sub').textContent = data.sub;
+        document.getElementById('desc').textContent = data.desc;
+        document.getElementById('poster').style.backgroundImage = `url(${data.poster})`;
+        document.getElementById('backdrop').style.backgroundImage = `url(${data.poster})`;
+        document.getElementById('ratingText').textContent = `${data.rating}/10`;
+        document.getElementById('score').textContent = data.rating.toFixed(1);
+        renderStars(document.getElementById('stars'), data.rating);
+        document.querySelector('.like-btn .count').textContent = data.likes;
+
+        const tagWrap = document.getElementById('tags');
+        (data.tags||[]).forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;tagWrap.appendChild(s)});
+
+        const recs = document.getElementById('recs');
+        (data.recs||[]).forEach(r=>{const d=document.createElement('div');d.className='rec-card';d.innerHTML=`<div class="rec-thumb" style="background-image:url(${r.poster})"></div><div class="rec-title">${r.title}</div>`;d.addEventListener('click',()=>location.href=`movie.html?title=${encodeURIComponent(r.title)}`);recs.appendChild(d)});
+
+        const list = document.getElementById('commentsList');
+        (data.presetComments||[]).forEach(c=>{const item=document.createElement('div');item.className='comment-item';item.innerHTML=`<div class="comment-avatar">👤</div><div class="comment-content"><div class="comment-author">${c.author}</div><div class="comment-text">${c.text}</div><div class="comment-meta"><span class="comment-date">${c.date}</span><button class="comment-like">👍 ${c.likes||0}</button></div></div>`;list.appendChild(item)});
+        list.querySelectorAll('.comment-like').forEach(btn=>btn.addEventListener('click',function(){const n=this.textContent.match(/\d+/);this.textContent=`👍 ${n?parseInt(n[0])+1:1}`}));
+    });
+    </script>
+</body>
+</html>
+
+

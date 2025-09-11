@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电影详情</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/anime.css">
+  <link rel="stylesheet" href="styles/entertainment.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">清</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="reading.html">阅读</a></li>
+          <li><a href="music.html">歌曲</a></li>
+          <li><a href="life.html">生活</a></li>
+          <li><a href="entertainment.html" class="active">娱乐</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="content-section active" style="max-width:1100px;margin:20px auto;">
+      <div class="detail-hero">
+        <div class="backdrop" id="backdrop"></div>
+        <div class="overlay"></div>
+        <div class="hero-content">
+          <div class="poster" id="poster"></div>
+          <div class="hero-meta">
+            <h1 id="title">电影详情</h1>
+            <div class="sub" id="sub"></div>
+            <div class="score-badge">
+              <span class="score" id="score">0.0</span>
+              <span class="stars" id="stars">★★★★★</span>
+              <span id="ratingText"></span>
+            </div>
+            <div class="actions-bar">
+              <button class="action-btn like-btn" data-liked="false"><span class="icon">❤️</span><span class="count">0</span></button>
+              <button class="action-btn favorite-btn" data-favorited="false"><span class="icon">⭐</span><span class="text">收藏</span></button>
+              <button class="action-btn share-btn"><span class="icon">📤</span><span class="text">分享</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="panel">
+          <h3>剧情简介</h3>
+          <p id="desc" style="margin-top:6px;line-height:1.8;color:#444;"></p>
+        </div>
+        <div class="panel">
+          <h3>信息</h3>
+          <div class="tag-list" id="tags"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+        <div class="container">
+            <p>&copy; 2025 清的个人博客. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="scripts/blog.js"></script>
+  <script src="scripts/movie-detail-api.js"></script>
+</body>
+</html>
+
+
