@@ -10,7 +10,7 @@
 <body>
     <header>
         <div class="container">
-            <h1 class="logo">我的个人博客</h1>
+            <h1 class="logo">清</h1>
             <nav>
                 <ul class="nav-links">
                     <li><a href="index.html">首页</a></li>
@@ -33,32 +33,217 @@
             <!-- 动漫推荐 -->
             <section class="entertainment-section">
                 <h3 class="section-title">推荐动漫</h3>
+                <div style="text-align:right;margin: -10px 0 10px;">
+                    <a href="more-anime.html" class="action-btn watch-btn" style="display:inline-flex;">更多动漫</a>
+                </div>
                 <div class="anime-grid">
                     <div class="anime-card">
-                        <div class="anime-poster" style="background-image: url('https://picsum.photos/id/1001/300/200');"></div>
+                        <div class="anime-poster" style="background-image: url(image/进击的巨人.png);"></div>
                         <div class="anime-info">
                             <div class="anime-title">进击的巨人</div>
                             <div class="anime-genre">动作 / 剧情 / 奇幻</div>
                             <div class="anime-desc">人类与巨人的生存之战，剧情紧凑，画面震撼，值得反复观看的经典之作。</div>
-                            <div class="anime-rating">评分：9.5/10</div>
+                            <div class="anime-rating">
+                                <div class="stars">
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                </div>
+                                <span class="rating-text">9.5/10</span>
+                            </div>
+                            <div class="anime-actions">
+                                <button class="action-btn like-btn" data-liked="false">
+                                    <span class="icon">❤️</span>
+                                    <span class="count">256</span>
+                                </button>
+                                <button class="action-btn comment-btn">
+                                    <span class="icon">💬</span>
+                                    <span class="count">45</span>
+                                </button>
+                                <button class="action-btn favorite-btn" data-favorited="false">
+                                    <span class="icon">⭐</span>
+                                    <span class="text">收藏</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="icon">📤</span>
+                                    <span class="text">分享</span>
+                                </button>
+                                <a href="#" class="action-btn watch-btn" target="_blank">
+                                    <span class="icon">🎬</span>
+                                    <span class="text">前往观影</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="anime-comments">
+                            <div class="comments-header">
+                                <h4>观众评论</h4>
+                                <button class="add-comment-btn">写评论</button>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">👤</div>
+                                    <div class="comment-content">
+                                        <div class="comment-author">游客</div>
+                                        <div class="comment-text">这部动漫的剧情设计太精彩了，每一集都有新的惊喜！</div>
+                                        <div class="comment-meta">
+                                            <span class="comment-date">2024-03-15</span>
+                                            <button class="comment-like">👍 23</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <div class="comment-avatar">👤</div>
+                                    <div class="comment-content">
+                                        <div class="comment-author">游客</div>
+                                        <div class="comment-text">画面制作精良，音乐也很棒，强烈推荐！</div>
+                                        <div class="comment-meta">
+                                            <span class="comment-date">2024-03-10</span>
+                                            <button class="comment-like">👍 18</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form" style="display: none;">
+                                <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                                <div class="comment-form-actions">
+                                    <button class="submit-comment">发布评论</button>
+                                    <button class="cancel-comment">取消</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="anime-card">
-                        <div class="anime-poster" style="background-image: url('https://picsum.photos/id/1002/300/200');"></div>
+                        <div class="anime-poster" style="background-image: url(image/鬼灭之刃.png);"></div>
                         <div class="anime-info">
                             <div class="anime-title">鬼灭之刃</div>
                             <div class="anime-genre">动作 / 冒险 / 超自然</div>
                             <div class="anime-desc">炭治郎为了拯救变成鬼的妹妹而踏上斩鬼之路，画面精美，情感真挚。</div>
-                            <div class="anime-rating">评分：9.2/10</div>
+                            <div class="anime-rating">
+                                <div class="stars">
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                                <span class="rating-text">9.2/10</span>
+                            </div>
+                            <div class="anime-actions">
+                                <button class="action-btn like-btn" data-liked="false">
+                                    <span class="icon">❤️</span>
+                                    <span class="count">198</span>
+                                </button>
+                                <button class="action-btn comment-btn">
+                                    <span class="icon">💬</span>
+                                    <span class="count">32</span>
+                                </button>
+                                <button class="action-btn favorite-btn" data-favorited="false">
+                                    <span class="icon">⭐</span>
+                                    <span class="text">收藏</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="icon">📤</span>
+                                    <span class="text">分享</span>
+                                </button>
+                                <a href="#" class="action-btn watch-btn" target="_blank">
+                                    <span class="icon">🎬</span>
+                                    <span class="text">前往观影</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="anime-comments">
+                            <div class="comments-header">
+                                <h4>观众评论</h4>
+                                <button class="add-comment-btn">写评论</button>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">👤</div>
+                                    <div class="comment-content">
+                                        <div class="comment-author">游客</div>
+                                        <div class="comment-text">炭治郎的成长历程很感人，兄妹情深让人动容。</div>
+                                        <div class="comment-meta">
+                                            <span class="comment-date">2024-03-12</span>
+                                            <button class="comment-like">👍 16</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form" style="display: none;">
+                                <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                                <div class="comment-form-actions">
+                                    <button class="submit-comment">发布评论</button>
+                                    <button class="cancel-comment">取消</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="anime-card">
-                        <div class="anime-poster" style="background-image: url('https://picsum.photos/id/1003/300/200');"></div>
+                        <div class="anime-poster" style="background-image: url(image/你的名字.png);"></div>
                         <div class="anime-info">
                             <div class="anime-title">你的名字</div>
                             <div class="anime-genre">爱情 / 奇幻 / 剧情</div>
                             <div class="anime-desc">新海诚的经典之作，时空交错的爱情故事，每一帧都是壁纸级别的美。</div>
-                            <div class="anime-rating">评分：9.0/10</div>
+                            <div class="anime-rating">
+                                <div class="stars">
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                                <span class="rating-text">9.0/10</span>
+                            </div>
+                            <div class="anime-actions">
+                                <button class="action-btn like-btn" data-liked="false">
+                                    <span class="icon">❤️</span>
+                                    <span class="count">167</span>
+                                </button>
+                                <button class="action-btn comment-btn">
+                                    <span class="icon">💬</span>
+                                    <span class="count">28</span>
+                                </button>
+                                <button class="action-btn favorite-btn" data-favorited="false">
+                                    <span class="icon">⭐</span>
+                                    <span class="text">收藏</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="icon">📤</span>
+                                    <span class="text">分享</span>
+                                </button>
+                                <a href="#" class="action-btn watch-btn" target="_blank">
+                                    <span class="icon">🎬</span>
+                                    <span class="text">前往观影</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="anime-comments">
+                            <div class="comments-header">
+                                <h4>观众评论</h4>
+                                <button class="add-comment-btn">写评论</button>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">👤</div>
+                                    <div class="comment-content">
+                                        <div class="comment-author">游客</div>
+                                        <div class="comment-text">新海诚的画面真的太美了，每一帧都可以当壁纸！</div>
+                                        <div class="comment-meta">
+                                            <span class="comment-date">2024-03-08</span>
+                                            <button class="comment-like">👍 21</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form" style="display: none;">
+                                <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                                <div class="comment-form-actions">
+                                    <button class="submit-comment">发布评论</button>
+                                    <button class="cancel-comment">取消</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -67,23 +252,144 @@
             <!-- 电影推荐 -->
             <section class="entertainment-section">
                 <h3 class="section-title">推荐电影</h3>
+                <div style="text-align:right;margin: -10px 0 10px;">
+                    <a href="more-movies.html" class="action-btn watch-btn" style="display:inline-flex;">更多电影</a>
+                </div>
                 <div class="movie-grid">
                     <div class="movie-card">
-                        <div class="movie-poster" style="background-image: url('https://picsum.photos/id/1010/200/300');"></div>
-                        <div class="movie-info">
-                            <div class="movie-title">肖申克的救赎</div>
-                            <div class="movie-year">1994年</div>
-                            <div class="movie-desc">希望是美好的，也许是人间至善，而美好的事物永不消逝。经典中的经典。</div>
-                            <div class="movie-rating">评分：9.7/10</div>
+                        <div class="movie-main-content">
+                            <div class="movie-poster" style="background-image: url(image/肖申克的救赎.png);"></div>
+                            <div class="movie-info">
+                                <div class="movie-title">肖申克的救赎</div>
+                                <div class="movie-year">1994年</div>
+                                <div class="movie-desc">希望是美好的，也许是人间至善，而美好的事物永不消逝。经典中的经典。</div>
+                                <div class="movie-rating">
+                                    <div class="stars">
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                    </div>
+                                    <span class="rating-text">9.7/10</span>
+                                </div>
+                                <div class="movie-actions">
+                                    <button class="action-btn like-btn" data-liked="false">
+                                        <span class="icon">❤️</span>
+                                        <span class="count">342</span>
+                                    </button>
+                                    <button class="action-btn comment-btn">
+                                        <span class="icon">💬</span>
+                                        <span class="count">67</span>
+                                    </button>
+                                    <button class="action-btn favorite-btn" data-favorited="false">
+                                        <span class="icon">⭐</span>
+                                        <span class="text">收藏</span>
+                                    </button>
+                                    <button class="action-btn share-btn">
+                                        <span class="icon">📤</span>
+                                        <span class="text">分享</span>
+                                    </button>
+                                    <a href="#" class="action-btn watch-btn" target="_blank">
+                                        <span class="icon">🎬</span>
+                                        <span class="text">前往观影</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-comments">
+                            <div class="comments-header">
+                                <h4>观众评论</h4>
+                                <button class="add-comment-btn">写评论</button>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">👤</div>
+                                    <div class="comment-content">
+                                        <div class="comment-author">电影迷</div>
+                                        <div class="comment-text">这部电影真的是经典中的经典，每次看都有新的感悟。</div>
+                                        <div class="comment-meta">
+                                            <span class="comment-date">2024-02-20</span>
+                                            <button class="comment-like">👍 35</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form" style="display: none;">
+                                <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                                <div class="comment-form-actions">
+                                    <button class="submit-comment">发布评论</button>
+                                    <button class="cancel-comment">取消</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="movie-card">
-                        <div class="movie-poster" style="background-image: url('https://picsum.photos/id/1012/200/300');"></div>
-                        <div class="movie-info">
-                            <div class="movie-title">星际穿越</div>
-                            <div class="movie-year">2014年</div>
-                            <div class="movie-desc">诺兰的科幻巨作，探索时间、空间与爱的深刻主题，视觉效果震撼。</div>
-                            <div class="movie-rating">评分：9.3/10</div>
+                        <div class="movie-main-content">
+                            <div class="movie-poster" style="background-image: url(image/星际穿越.png);"></div>
+                            <div class="movie-info">
+                                <div class="movie-title">星际穿越</div>
+                                <div class="movie-year">2014年</div>
+                                <div class="movie-desc">诺兰的科幻巨作，探索时间、空间与爱的深刻主题，视觉效果震撼。</div>
+                                <div class="movie-rating">
+                                    <div class="stars">
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                        <span class="star active">★</span>
+                                        <span class="star">★</span>
+                                    </div>
+                                    <span class="rating-text">9.3/10</span>
+                                </div>
+                                <div class="movie-actions">
+                                    <button class="action-btn like-btn" data-liked="false">
+                                        <span class="icon">❤️</span>
+                                        <span class="count">289</span>
+                                    </button>
+                                    <button class="action-btn comment-btn">
+                                        <span class="icon">💬</span>
+                                        <span class="count">54</span>
+                                    </button>
+                                    <button class="action-btn favorite-btn" data-favorited="false">
+                                        <span class="icon">⭐</span>
+                                        <span class="text">收藏</span>
+                                    </button>
+                                    <button class="action-btn share-btn">
+                                        <span class="icon">📤</span>
+                                        <span class="text">分享</span>
+                                    </button>
+                                    <a href="#" class="action-btn watch-btn" target="_blank">
+                                        <span class="icon">🎬</span>
+                                        <span class="text">前往观影</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-comments">
+                            <div class="comments-header">
+                                <h4>观众评论</h4>
+                                <button class="add-comment-btn">写评论</button>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">👤</div>
+                                    <div class="comment-content">
+                                        <div class="comment-author">科幻迷</div>
+                                        <div class="comment-text">诺兰的想象力太丰富了，这部电影让我对宇宙有了新的认识。</div>
+                                        <div class="comment-meta">
+                                            <span class="comment-date">2024-02-15</span>
+                                            <button class="comment-like">👍 28</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form" style="display: none;">
+                                <textarea placeholder="分享你的观后感..." class="comment-input"></textarea>
+                                <div class="comment-form-actions">
+                                    <button class="submit-comment">发布评论</button>
+                                    <button class="cancel-comment">取消</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -102,6 +408,16 @@
                         <div class="site-name">Nintendo</div>
                         <div class="site-desc">任天堂官方平台，马里奥、塞尔达等经典IP的官方发布渠道。</div>
                         <div class="site-tag">主机游戏</div>
+                    </a>
+                    <a href="https://www.4399.com/" target="_blank" class="site-card">
+                        <div class="site-name">4399</div>
+                        <div class="site-desc">4399是一个中国领先的小游戏专业网站，提供各种类型的在线游戏，包括单人游戏、双人游戏、H5游戏等</div>
+                        <div class="site-tag">网页游戏</div>
+                    </a>
+                    <a href="https://store.epicgames.com/zh-CN/" target="_blank" class="site-card">
+                        <div class="site-name">epic</div>
+                        <div class="site-desc">Epic Games 是一家知名的游戏开发商，旗下拥有《Fortnite》《糖豆人》《Rocket League》等热门游戏，也开发了跨平台的虚幻引擎。</div>
+                        <div class="site-tag">PC游戏</div>
                     </a>
                 </div>
             </section>
@@ -137,5 +453,7 @@
     </footer>
 
     <script src="scripts/main.js"></script>
+    <script src="scripts/entertainment.js"></script>
+    <script src="scripts/movie.js"></script>
 </body>
 </html>
